@@ -1,2 +1,26 @@
 <!doctype html>
-The file content is being supplied in a subsequent patch.
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AN Coffee &amp; Tea — Công thức &amp; Dòng tiền</title>
+<meta name="description" content="Bảng tính định lượng pha chế, giá vốn và theo dõi dòng tiền AN Coffee & Tea.">
+<style>body{font:16px system-ui,sans-serif;margin:0;padding:2rem;color:#334155;background:#f8fafc}main{max-width:680px;margin:12vh auto;background:white;padding:2rem;border-radius:16px;box-shadow:0 8px 28px #0f172a12}p{line-height:1.6}#status{color:#64748b}</style>
+</head>
+<body><main><h1>AN Coffee &amp; Tea</h1><p id="status">Đang tải công cụ quản lý công thức và dòng tiền…</p><noscript>Vui lòng bật JavaScript để sử dụng ứng dụng.</noscript></main>
+<script>
+(async()=>{
+ const status=document.getElementById("status");
+ try{
+  const response=await fetch("./assets/dashboard.html.gz.b64",{cache:"no-store"});
+  if(!response.ok) throw new Error("Không tải được dữ liệu ứng dụng ("+response.status+").");
+  const encoded=(await response.text()).replace(/\s+/g,"");
+  const binary=atob(encoded);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  if(typeof DecompressionStream!=="function") throw new Error("Trình duyệt không hỗ trợ giải nén nội dung. Hãy cập nhật Chrome, Edge, Safari hoặc Firefox.");
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+ }catch(error){status.textContent="Không thể mở ứng dụng: "+error.message;console.error(error);}
+})();
+</script></body></html>
