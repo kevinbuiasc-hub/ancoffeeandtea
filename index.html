@@ -3092,7 +3092,13 @@
     function editLedgerRow(dateStr) {
       const entries = getLedgerEntries();
       const target = entries.find((item) => item.date === dateStr);
-      if (!target) return;
+      if (!target) {
+        showToast("⚠️ Không tìm thấy dữ liệu ngày cần sửa");
+        return;
+      }
+
+      // Ensure the ledger tab is visible before focusing the edit form.
+      if (typeof switchTab === "function") switchTab("profit");
 
       setDateField("date-sales", "picker-sales", target.date);
       document.getElementById("qty-lemon").value = target.qtyLemon || 0;
@@ -3102,10 +3108,14 @@
       document.getElementById("daily-extra-out").value = target.extraOut || 0;
       document.getElementById("daily-note").value = target.note || "";
 
+      saveDraftQuantities();
       recalculateAll();
-      document.getElementById("panel-profit").scrollIntoView({ behavior: "smooth" });
-      showToast(`Đang sửa số liệu ngày ${target.date}`);
+      const form = document.querySelector("#section-ledger .cashflow-form-grid");
+      if (form) form.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`Đang sửa số liệu ngày ${target.date}. Chỉnh sửa rồi bấm “Lưu chốt sổ ngày” để cập nhật.`);
     }
+    // Explicitly expose the handler for dynamically rendered inline buttons.
+    window.editLedgerRow = editLedgerRow;
 
     function deleteLedgerRow(dateStr) {
       const entries = getLedgerEntries().filter((item) => item.date !== dateStr);
@@ -3158,7 +3168,7 @@
               <td class="num" style="color: ${netColor}; font-weight: 800;">${fmtVND(e.netCashflow || 0)}</td>
               <td>${escapeHTML(e.note || "—")}</td>
               <td class="num">
-                <button type="button" class="btn-edit-sm" onclick="editLedgerRow('${escapeHTML(e.date)}')">Sửa</button>
+                <button type="button" class="btn-edit-sm" onclick="window.editLedgerRow('${escapeHTML(e.date)}')">Sửa</button>
                 <button type="button" class="btn-danger-sm" onclick="deleteLedgerRow('${escapeHTML(e.date)}')">Xóa</button>
               </td>
             </tr>
