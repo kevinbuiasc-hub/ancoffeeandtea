@@ -1359,7 +1359,7 @@
         <div class="batch-panel">
           <div class="batch-panel-head">
             <h3 id="batch-heading">Định lượng 1 mẻ: Bình 6L (Châm 5 lít nước)</h3>
-            <span class="edit-hint-badge" id="batch-cup-rule-badge">110ml cốt / ly • 1 túi trà pha được ~1,8 ly 700ml</span>
+            <span class="edit-hint-badge" id="batch-cup-rule-badge">80ml cốt / ly • 1 túi trà pha được ~2,4 ly 700ml</span>
           </div>
 
           <div class="metrics-grid">
@@ -1408,7 +1408,7 @@
           </div>
         </div>
 
-        <div class="sop-section-title">📋 Quy trình 5 bước ủ & lắc chuẩn vị quán (<span id="sop-ml-lbl">110ml</span> cốt trà / ly 700ml • Không mật ong)</div>
+        <div class="sop-section-title">📋 Quy trình 5 bước ủ & lắc chuẩn vị quán (<span id="sop-ml-lbl">80ml</span> cốt trà / ly 700ml • Không mật ong)</div>
         <div class="sop-grid">
           <div class="sop-card">
             <div class="sop-card-top"><span class="sop-badge">1</span> Ủ đúng nhiệt</div>
@@ -1424,7 +1424,7 @@
           </div>
           <div class="sop-card">
             <div class="sop-card-top"><span class="sop-badge">4</span> Đong cốt & chanh/tắc</div>
-            <div>Đong <strong id="sop-step4-ml">110ml cốt trà lạnh</strong> + <strong>45ml đường + 20ml chanh</strong> (hoặc <strong>50ml đường + 25ml tắc</strong>).</div>
+            <div>Đong <strong id="sop-step4-ml">80ml cốt trà lạnh</strong> + <strong>45ml đường + 20ml chanh</strong> (hoặc <strong>50ml đường + 25ml tắc</strong>).</div>
           </div>
           <div class="sop-card">
             <div class="sop-card-top"><span class="sop-badge">5</span> Lắc tạo bọt</div>
@@ -1497,7 +1497,7 @@
               <tr>
                 <td><strong>Trà Nhãn Vàng</strong> (Ủ mẻ lớn)</td>
                 <td>
-                  <span class="edit-box"><input type="number" class="cell-input inline-sm" id="tea-ml-per-cup" value="110" step="5" min="40" max="180" oninput="recalculateAll()" /></span> ml/ly
+                  <span class="edit-box"><input type="number" class="cell-input inline-sm" id="tea-ml-per-cup" value="80" step="5" min="40" max="180" oninput="recalculateAll()" /></span> ml/ly
                   • <span class="edit-box"><input type="number" class="cell-input inline-sm" id="tea-bags-per-liter" value="6" step="1" min="2" max="15" oninput="recalculateAll()" /></span> túi/L
                   <span style="font-size: 0.75rem; color: var(--text-muted);" id="tea-bags-per-cup-lbl">(≈ 0,57 túi)</span>
                 </td>
@@ -2481,7 +2481,8 @@
         if (s.priceLime !== undefined) document.getElementById("price-lime").value = s.priceLime;
         if (s.priceKumquat !== undefined) document.getElementById("price-kumquat").value = s.priceKumquat;
         if (s.pricePack !== undefined) document.getElementById("price-pack").value = s.pricePack;
-        if (s.teaMlPerCup !== undefined) document.getElementById("tea-ml-per-cup").value = s.teaMlPerCup;
+        // 80ml is the confirmed standard serving amount for each 700ml tea cup.
+        document.getElementById("tea-ml-per-cup").value = 80;
         if (s.teaBagsPerLiter !== undefined) document.getElementById("tea-bags-per-liter").value = s.teaBagsPerLiter;
         if (s.priceTeaBox !== undefined) document.getElementById("price-tea-box").value = s.priceTeaBox;
         if (s.priceSugar !== undefined) document.getElementById("price-sugar").value = s.priceSugar;
@@ -2554,7 +2555,7 @@
       document.getElementById("price-lime").value = 30000;
       document.getElementById("price-kumquat").value = 20000;
       document.getElementById("price-pack").value = 1300;
-      document.getElementById("tea-ml-per-cup").value = 110;
+      document.getElementById("tea-ml-per-cup").value = 80;
       document.getElementById("tea-bags-per-liter").value = 6;
       document.getElementById("price-tea-box").value = 98000;
       document.getElementById("price-sugar").value = 22000;
@@ -2592,7 +2593,7 @@
       const limeKgPrice = Math.max(0, Number(document.getElementById("price-lime").value) || 0);
       const kumquatKgPrice = Math.max(0, Number(document.getElementById("price-kumquat").value) || 0);
       const packPrice = Math.max(0, Number(document.getElementById("price-pack").value) || 0);
-      const teaMlPerCup = Math.max(40, Number(document.getElementById("tea-ml-per-cup").value) || 110);
+      const teaMlPerCup = Math.max(40, Number(document.getElementById("tea-ml-per-cup").value) || 80);
       const teaBagsPerLiter = Math.max(1, Number(document.getElementById("tea-bags-per-liter").value) || 6);
       const teaBoxPrice = Math.max(0, Number(document.getElementById("price-tea-box").value) || 0);
       const sugarKgPrice = Math.max(0, Number(document.getElementById("price-sugar").value) || 0);
@@ -3287,6 +3288,9 @@
       setDateField("date-sales", "picker-sales", todayVN);
 
       loadSavedSettings();
+      // Migrate older saved settings (110ml) to the confirmed 80ml serving standard.
+      document.getElementById("tea-ml-per-cup").value = 80;
+      saveSettingsToStorage();
       loadDraftQuantities();
       initDispenserPills();
       recalculateAll();
